@@ -40,7 +40,10 @@ interface SiteBanner {
 }
 
 export function initAdmin() {
-  if (window.location.pathname !== '/admin') return
+  const adminPath = window.location.pathname.startsWith(import.meta.env.BASE_URL)
+    ? '/' + window.location.pathname.slice(import.meta.env.BASE_URL.length).replace(/^\\/+/, '')
+    : window.location.pathname
+  if (adminPath !== '/admin') return
 
   const app = document.querySelector<HTMLDivElement>('#app')
   if (!app) return
