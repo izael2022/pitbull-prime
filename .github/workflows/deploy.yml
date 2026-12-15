@@ -50,6 +50,10 @@ jobs:
         with:
           path: dist
 
+      # Aguarda a API de artefatos do GitHub propagar o pacote antes do deploy.
+      - name: Wait for Pages artifact availability
+        run: sleep 15
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
