@@ -1,0 +1,15 @@
+PITBULL PRIME — ATUALIZAÇÃO DE IDENTIDADE VISUAL
+
+- Adicionada a logo oficial enviada pelo usuário em public/pitbull-prime-logo.webp.
+- Logo aplicada no cabeçalho e na tela de login/cadastro.
+- Login e cadastro centralizados horizontal e verticalmente.
+- Neve animada cobrindo toda a janela do site.
+- A camada de neve não bloqueia cliques nem interação.
+- Mantidos os arquivos de autenticação, Supabase, painel administrativo e demais funcionalidades.
+
+Teste local:
+1. npm install
+2. npm run build
+3. npm run dev
+
+Faça o teste em uma cópia separada antes de substituir sua pasta atual.
