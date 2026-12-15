@@ -145,7 +145,7 @@ function getBannerImage(path: string | null): string {
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <header class="header">
     <a href="#inicio" class="brand" aria-label="PITBULL PRIME - Início">
-      <img src="/pitbull-prime-logo-transparent.png" alt="PITBULL PRIME" class="brand-logo-image">
+      <img src="${import.meta.env.BASE_URL}pitbull-prime-logo-transparent.png" alt="PITBULL PRIME" class="brand-logo-image">
     </a>
 
     <nav class="navigation">
@@ -284,7 +284,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
   <footer class="footer">
     <a href="#inicio" class="brand" aria-label="PITBULL PRIME - Início">
-      <img src="/pitbull-prime-logo-transparent.png" alt="PITBULL PRIME" class="brand-logo-image">
+      <img src="${import.meta.env.BASE_URL}pitbull-prime-logo-transparent.png" alt="PITBULL PRIME" class="brand-logo-image">
     </a>
 
     <p>
