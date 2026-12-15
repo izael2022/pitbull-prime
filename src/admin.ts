@@ -41,7 +41,7 @@ interface SiteBanner {
 
 export function initAdmin() {
   const adminPath = window.location.pathname.startsWith(import.meta.env.BASE_URL)
-    ? '/' + window.location.pathname.slice(import.meta.env.BASE_URL.length).replace(/^\\/+/, '')
+    ? '/' + window.location.pathname.slice(import.meta.env.BASE_URL.length)
     : window.location.pathname
   if (adminPath !== '/admin') return
 
