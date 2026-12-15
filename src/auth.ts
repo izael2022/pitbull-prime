@@ -18,8 +18,8 @@ export async function initAuth(): Promise<void> {
     <main class="auth-page auth-christmas">
       <div class="auth-holiday-glow" aria-hidden="true"></div>
       <section class="auth-card auth-christmas-card">
-        <a class="auth-brand" href="/" aria-label="PITBULL PRIME - Início">
-          <img src="/pitbull-prime-logo.webp" alt="PITBULL PRIME" class="auth-brand-logo">
+        <a class="auth-brand" href="${import.meta.env.BASE_URL}" aria-label="PITBULL PRIME - Início">
+          <img src="${import.meta.env.BASE_URL}pitbull-prime-logo.webp" alt="PITBULL PRIME" class="auth-brand-logo">
         </a>
         <div class="auth-holiday-heading">
           <span class="auth-holiday-kicker">✦ EDIÇÃO ESPECIAL ✦</span>
@@ -69,7 +69,7 @@ export async function initAuth(): Promise<void> {
           </form>
         </div>
 
-        <a class="auth-back" href="/">← Voltar para o site</a>
+        <a class="auth-back" href="${import.meta.env.BASE_URL}">← Voltar para o site</a>
       </section>
     </main>
   `
@@ -118,7 +118,7 @@ export async function initAuth(): Promise<void> {
       return
     }
 
-    window.location.assign('/')
+    window.location.assign(import.meta.env.BASE_URL)
   })
 
   signupForm.addEventListener('submit', async event => {
@@ -176,11 +176,11 @@ export async function initAuth(): Promise<void> {
       return
     }
 
-    window.location.assign('/')
+    window.location.assign(import.meta.env.BASE_URL)
   })
 
   document.querySelector<HTMLButtonElement>('#auth-home')?.addEventListener('click', () => {
-    window.location.assign('/')
+    window.location.assign(import.meta.env.BASE_URL)
   })
 
   document.querySelector<HTMLButtonElement>('#auth-logout')?.addEventListener('click', async () => {
