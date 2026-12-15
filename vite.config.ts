@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/pitbull-prime/',
+  base: '/',
   devtools: {
     apply: 'serve',
   },
