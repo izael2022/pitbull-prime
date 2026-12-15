@@ -7,9 +7,13 @@ import { initAuth } from './auth'
 // PAINEL ADMINISTRATIVO
 // ==========================================
 
-if (window.location.pathname === '/admin') {
+const appPath = window.location.pathname.startsWith(import.meta.env.BASE_URL)
+  ? '/' + window.location.pathname.slice(import.meta.env.BASE_URL.length).replace(/^\\/+/, '')
+  : window.location.pathname
+
+if (appPath === '/admin') {
   initAdmin()
-} else if (window.location.pathname === '/login') {
+} else if (appPath === '/login') {
   void initAuth()
 } else {
 
@@ -157,7 +161,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <div class="header-actions">
       <button type="button" class="profile-trigger" id="profile-trigger" aria-label="Meu perfil" hidden>Minha conta</button>
       <button type="button" class="inbox-trigger" id="inbox-trigger" aria-label="Abrir caixa de mensagens" hidden><span class="inbox-trigger-icon">✉</span><span class="inbox-unread-badge" id="inbox-unread-badge" hidden>0</span></button>
-      <a href="/login" class="header-login">Entrar</a>
+      <a href="${import.meta.env.BASE_URL}login" class="header-login">Entrar</a>
       <a href="#plataformas" class="header-button">Explorar agora</a>
     </div>
   </header>
@@ -305,7 +309,7 @@ function updateHeaderAuth(isLoggedIn: boolean): void {
   if (!headerAuthLink) return
 
   headerAuthLink.textContent = isLoggedIn ? 'Sair' : 'Entrar'
-  headerAuthLink.href = isLoggedIn ? '#sair' : '/login'
+  headerAuthLink.href = isLoggedIn ? '#sair' : `${import.meta.env.BASE_URL}login`
   const profileButton = document.querySelector<HTMLButtonElement>('#profile-trigger')
   if (profileButton) profileButton.hidden = !isLoggedIn
 }
@@ -1056,7 +1060,7 @@ grid.addEventListener('click', async event => {
 
   const { data: { session } } = await supabase.auth.getSession()
   if (!session) {
-    window.location.href = '/login'
+    window.location.href = `${import.meta.env.BASE_URL}login`
     return
   }
 
@@ -1383,7 +1387,7 @@ async function mountSupportWidget(): Promise<void> {
     panel.hidden = false
     const {data:{user}} = await supabase.auth.getUser()
     if (!user) {
-      list.innerHTML = '<p class="pit-support-hint">Para falar com o suporte, entre na sua conta primeiro.</p><a href="/login" style="color:#d8b4fe">Entrar ou criar conta</a>'
+      list.innerHTML = '<p class="pit-support-hint">Para falar com o suporte, entre na sua conta primeiro.</p><a href="${import.meta.env.BASE_URL}login" style="color:#d8b4fe">Entrar ou criar conta</a>'
       form.hidden = true
       return
     }
