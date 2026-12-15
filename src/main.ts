@@ -8,7 +8,7 @@ import { initAuth } from './auth'
 // ==========================================
 
 const appPath = window.location.pathname.startsWith(import.meta.env.BASE_URL)
-  ? '/' + window.location.pathname.slice(import.meta.env.BASE_URL.length).replace(/^\\/+/, '')
+  ? '/' + window.location.pathname.slice(import.meta.env.BASE_URL.length).replace(/^\/+/, '')
   : window.location.pathname
 
 if (appPath === '/admin') {
